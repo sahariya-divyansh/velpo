@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import {
-  bigint, boolean, check, date, geometry, index, integer, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid,
+  bigint, bigserial, boolean, check, date, geometry, index, integer, jsonb, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid,
 } from "drizzle-orm/pg-core";
 
 export const companyStatus = pgEnum("company_status", ["private", "public", "acquired"]);
@@ -121,4 +121,64 @@ export const syncRuns = pgTable(
     error: text("error"),
   },
   (t) => [index("sync_runs_board_started_idx").on(t.boardId, t.startedAt.desc())],
+);
+
+export const submissionKind = pgEnum("submission_kind", ["new_company", "correction"]);
+export const submissionStatus = pgEnum("submission_status", ["pending", "approved", "rejected", "spam"]);
+
+/** Public "submit a startup" / "report an error" entries awaiting admin review. Never applied automatically. */
+export const submissions = pgTable(
+  "submissions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    kind: submissionKind("kind").notNull(),
+    status: submissionStatus("status").notNull().default("pending"),
+    companyId: uuid("company_id").references(() => companies.id, { onDelete: "set null" }),
+    payload: jsonb("payload").notNull(),
+    contactEmail: text("contact_email"),
+    ipHash: text("ip_hash").notNull(),
+    reviewNote: text("review_note"),
+    reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("submissions_status_created_idx").on(t.status, t.createdAt.desc()),
+    check("submissions_reviewed_consistency", sql`(${t.status} = 'pending') = (${t.reviewedAt} IS NULL)`),
+  ],
+);
+
+export const ANALYTICS_EVENTS = ["page_view", "company_view", "job_click", "search", "submission"] as const;
+
+/** Cookieless first-party analytics: no IP, no user id, coarse referrer host only. */
+export const analyticsEvents = pgTable(
+  "analytics_events",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    name: text("name").notNull(),
+    slug: text("slug"),
+    path: text("path"),
+    referrerHost: text("referrer_host"),
+    day: date("day", { mode: "string" }).notNull().default(sql`current_date`),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("analytics_day_name_idx").on(t.day, t.name),
+    check("analytics_name_known", sql`${t.name} IN ('page_view','company_view','job_click','search','submission')`),
+  ],
+);
+
+/** Append-only record of admin changes. */
+export const auditLog = pgTable(
+  "audit_log",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    actor: text("actor").notNull(),
+    action: text("action").notNull(),
+    entity: text("entity").notNull(),
+    entityId: text("entity_id").notNull(),
+    before: jsonb("before"),
+    after: jsonb("after"),
+    at: timestamp("at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("audit_entity_idx").on(t.entity, t.entityId, t.at.desc())],
 );

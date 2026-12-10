@@ -10,8 +10,9 @@ export class ApiError extends Error {
 }
 
 type Opts = {
-  /** Requests per minute per IP. */
+  /** Requests per window per IP (default window: 60 s). */
   rpm?: number;
+  windowSec?: number;
   /** Route name for logs and the rate-limit bucket. */
   name: string;
 };
@@ -23,7 +24,7 @@ export function api<C>(opts: Opts, handler: Handler<C>): Handler<C> {
   return async (req, ctx) => {
     const started = Date.now();
     const ip = clientIp(req.headers);
-    const rl = await rateLimit(`${opts.name}:${ip}`, opts.rpm ?? 120, 60);
+    const rl = await rateLimit(`${opts.name}:${ip}`, opts.rpm ?? 120, opts.windowSec ?? 60);
     const rlHeaders = {
       "X-RateLimit-Limit": String(rl.limit),
       "X-RateLimit-Remaining": String(rl.remaining),

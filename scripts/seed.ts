@@ -5,8 +5,9 @@ import { seedCompanies } from "@/services/seed";
 
 async function main() {
   const raw: unknown = JSON.parse(await readFile("data/companies.json", "utf8"));
-  const n = await seedCompanies(db(), raw);
-  logger.info({ companies: n }, "seed complete");
+  const overwrite = process.argv.includes("--force");
+  const n = await seedCompanies(db(), raw, { overwrite });
+  logger.info({ companies: n, overwrite }, "seed complete");
   await sqlClient().end();
 }
 

@@ -6,6 +6,7 @@
 import { db, sqlClient } from "@/db/client";
 import { adapters } from "@/ingestion/registry";
 import { invalidateAll } from "@/lib/cache";
+import { pruneEvents } from "@/repositories/analytics";
 import { closeRedis } from "@/lib/redis";
 import { createLogger } from "@/lib/logger";
 import { syncAll } from "@/services/sync";
@@ -30,6 +31,7 @@ async function main(): Promise<number> {
     const failed = results.filter((r) => !r.ok).length;
     logger.info({ boards: results.length, failed }, "sync finished");
     if (results.some((r) => r.ok)) await afterSync();
+    await pruneEvents(db()).catch((err: unknown) => logger.warn({ err: String(err) }, "analytics prune failed"));
     return results.length > 0 && failed / results.length > 0.5 ? 1 : 0;
   } finally {
     await sql`select pg_advisory_unlock(${LOCK_KEY})`;

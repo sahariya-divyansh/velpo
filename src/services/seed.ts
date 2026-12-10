@@ -14,8 +14,9 @@ export function parseSeed(raw: unknown): CompanyInput[] {
   return list;
 }
 
-export async function seedCompanies(db: Db, raw: unknown): Promise<number> {
+/** Insert-only by default so admin edits in the database survive re-seeding; overwrite=true resets to the file. */
+export async function seedCompanies(db: Db, raw: unknown, opts: { overwrite?: boolean } = {}): Promise<number> {
   const list = parseSeed(raw);
-  for (const c of list) await upsertCompany(db, c);
+  for (const c of list) await upsertCompany(db, c, { overwrite: opts.overwrite ?? false });
   return list.length;
 }

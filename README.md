@@ -86,6 +86,13 @@ Map tiles: [OpenFreeMap](https://openfreemap.org) © OpenMapTiles, with data fro
 
 The caching layers and rate limiting are described in [ADR 0005](docs/adr/0005-api-and-caching.md).
 
+## Contributions and admin
+
+- **Public forms:** visitors can submit a startup at `/submit` or report an error from any company page. Nothing changes on the site until an editor approves it.
+- **Admin:** editors review submissions at `/admin`, which needs `ADMIN_PASSWORD` and `APP_SECRET`. Approved changes are validated with the same source rules as the seed data and recorded in an audit log. "Export companies.json" downloads the current data so it can be committed back to the repository.
+- **Seeding:** `pnpm db:seed` only inserts companies that are missing, so admin edits survive. `pnpm db:seed --force` resets every company to the file.
+- **Analytics:** first-party and cookieless, and nothing is recorded when the browser sends Do Not Track or Global Privacy Control. See [ADR 0008](docs/adr/0008-seo-analytics-submissions.md).
+
 ## Quality
 
 - **CI:** GitHub Actions runs lint, typecheck and unit tests, then integration and e2e tests against Postgres and Redis service containers.

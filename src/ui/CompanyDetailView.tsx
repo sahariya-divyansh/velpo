@@ -86,6 +86,10 @@ export function CompanyDetailView({ c, remote, headingLevel = 2 }: { c: CompanyD
           </table>
         </>
       )}
+
+      <p className="report">
+        Something wrong or out of date? <a href={`/report?company=${c.slug}`}>Report an error</a>
+      </p>
     </article>
   );
 }

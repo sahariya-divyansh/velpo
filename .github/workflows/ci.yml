@@ -53,6 +53,9 @@ jobs:
       DATABASE_URL: postgres://velpo:velpo@localhost:5432/velpo
       REDIS_URL: redis://localhost:6379
       LOG_LEVEL: warn
+      # Throwaway values for the ephemeral CI database only (not real secrets).
+      APP_SECRET: ci-only-app-secret-not-used-anywhere-else-0000
+      ADMIN_PASSWORD: ci-only-admin-password
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

@@ -1,4 +1,8 @@
+import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
+
+// Same env as `next start` (which reads .env itself), so tests know ADMIN_PASSWORD.
+if (existsSync(".env")) process.loadEnvFile(".env");
 
 const PORT = Number(process.env.E2E_PORT ?? 3100);
 

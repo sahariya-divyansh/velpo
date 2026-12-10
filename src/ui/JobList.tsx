@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { track } from "./analytics";
 import type { JobItem } from "./types";
 
 type Props = {
@@ -77,7 +78,7 @@ function JobListInner(props: Props) {
       <ul className="jobs">
         {s.items.map((j) => (
           <li key={j.id} className="job">
-            <a href={j.url} target="_blank" rel="noopener noreferrer">
+            <a href={j.url} target="_blank" rel="noopener noreferrer" onClick={() => track("job_click", { slug: j.company.slug })}>
               <div className="job__title">{j.title}</div>
               <div className="job__meta">
                 {props.showCompany && <span className="job__company">{j.company.name}. </span>}

@@ -5,7 +5,9 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { CompanyDetailView } from "./CompanyDetailView";
 import { JobList } from "./JobList";
+import { track } from "./analytics";
 import { SearchBox } from "./SearchBox";
+import { SiteFooter } from "./SiteFooter";
 import {
   DEFAULT_FILTERS, filterCompanies, jobCount, valuationLine, type CompanyDetail, type CompanySummary, type Filters,
 } from "./types";
@@ -70,6 +72,11 @@ export function Explorer({ initial }: Props) {
   const select = useCallback((slug: string) => {
     setJobQuery("");
     setSelected(slug);
+    track("company_view", { slug });
+  }, []);
+
+  useEffect(() => {
+    track("page_view", { path: "/" });
   }, []);
 
   const toggle = (k: "hiring" | "remote") => setFilters((f) => ({ ...f, [k]: !f[k] }));
@@ -100,6 +107,7 @@ export function Explorer({ initial }: Props) {
             onSubmitQuery={(q) => {
               setSelected(null);
               setJobQuery(q.length >= 2 ? q : "");
+              if (q.length >= 2) track("search", { path: q.slice(0, 80) });
             }}
           />
           <div className="filters" role="group" aria-label="Filters">
@@ -144,15 +152,26 @@ export function Explorer({ initial }: Props) {
             <ul className="rows">
               {visible.map((c) => (
                 <li key={c.slug}>
-                  <button type="button" className="row" aria-current={c.slug === selected} onClick={() => select(c.slug)}>
+                  {/* Real links (crawlable, open in new tab); a plain click selects in place. */}
+                  <a
+                    href={`/companies/${c.slug}`}
+                    className="row"
+                    aria-current={c.slug === selected}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                      e.preventDefault();
+                      select(c.slug);
+                    }}
+                  >
                     <span className="row__name">{c.name}</span>
-                    <span className={`row__jobs num${c.openJobs === 0 ? " row__jobs--none" : ""}`}>{jobCount(c.openJobs, c.jobsTracked)}</span>
+                    <span className={`row__jobs num${c.openJobs === 0 || !c.jobsTracked ? " row__jobs--none" : ""}`}>{jobCount(c.openJobs, c.jobsTracked)}</span>
                     <span className="row__meta num">{valuationLine(c)}</span>
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
           )}
+          <SiteFooter />
         </div>
       </section>
 
