@@ -1,0 +1,483 @@
+[
+  {
+    "slug": "anthropic",
+    "name": "Anthropic",
+    "website": "https://www.anthropic.com",
+    "status": "private",
+    "foundedYear": 2021,
+    "address": "500 Howard St, San Francisco, CA 94105",
+    "addressSourceUrl": "https://www.bisnow.com/san-francisco/news/office/anthropic-cements-240k-sf-lease-howard-street-133989",
+    "ats": {
+      "provider": "greenhouse",
+      "slug": "anthropic"
+    },
+    "valuations": [
+      {
+        "amountUsd": 380000000000,
+        "asOf": "2026-02-12",
+        "kind": "primary_round",
+        "round": "Series G",
+        "sourceUrl": "https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation"
+      },
+      {
+        "amountUsd": 965000000000,
+        "asOf": "2026-05-28",
+        "kind": "primary_round",
+        "round": null,
+        "sourceUrl": "https://www.clickondetroit.com/business/2026/05/28/anthropic-vaults-to-a-965-billion-valuation-with-new-funding-as-claude-demand-surges/"
+      }
+    ],
+    "lat": 37.788511,
+    "lng": -122.396738,
+    "geocodeSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "slug": "openai",
+    "name": "OpenAI",
+    "website": "https://openai.com",
+    "status": "private",
+    "foundedYear": null,
+    "address": "1455 3rd St, San Francisco, CA 94158",
+    "addressSourceUrl": "https://openai.com/policies/privacy-policy/",
+    "ats": {
+      "provider": "ashby",
+      "slug": "openai"
+    },
+    "valuations": [
+      {
+        "amountUsd": 852000000000,
+        "asOf": "2026-03-31",
+        "kind": "primary_round",
+        "round": null,
+        "sourceUrl": "https://builtin.com/articles/openai-raises-122b-852b-valuation-20260401"
+      }
+    ],
+    "lat": 37.770046,
+    "lng": -122.38879,
+    "geocodeSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "slug": "databricks",
+    "name": "Databricks",
+    "website": "https://www.databricks.com",
+    "status": "private",
+    "foundedYear": null,
+    "address": "160 Spear St, San Francisco, CA 94105",
+    "addressSourceUrl": "https://www.databricks.com/company/newsroom/press-releases/databricks-deepens-san-francisco-investment-new-office-and-multi",
+    "ats": {
+      "provider": "greenhouse",
+      "slug": "databricks"
+    },
+    "valuations": [
+      {
+        "amountUsd": 188000000000,
+        "asOf": "2026-07-16",
+        "kind": "primary_round",
+        "round": "Strategic round",
+        "sourceUrl": "https://www.databricks.com/company/newsroom/press-releases/databricks-raising-strategic-round-funding-188-billion-valuation"
+      },
+      {
+        "amountUsd": 190000000000,
+        "asOf": "2026-08-13",
+        "kind": "primary_round",
+        "round": "Strategic round (close)",
+        "sourceUrl": "https://www.thestar.com.my/tech/tech-news/2026/08/13/databricks-valued-at-190-billion-in-latest-funding-round"
+      }
+    ],
+    "lat": 37.791295,
+    "lng": -122.393501,
+    "geocodeSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "slug": "figma",
+    "name": "Figma",
+    "website": "https://www.figma.com",
+    "status": "public",
+    "foundedYear": 2012,
+    "address": "760 Market St, Floor 10, San Francisco, CA 94102",
+    "addressSourceUrl": "https://www.sec.gov/Archives/edgar/data/1579878/000162828025035381/figma-sx1a.htm",
+    "ats": {
+      "provider": "greenhouse",
+      "slug": "figma"
+    },
+    "valuations": [],
+    "lat": 37.786667,
+    "lng": -122.40505,
+    "geocodeSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "slug": "discord",
+    "name": "Discord",
+    "website": "https://discord.com",
+    "status": "private",
+    "foundedYear": 2015,
+    "address": "444 De Haro St, Suite 200, San Francisco, CA 94107",
+    "addressSourceUrl": "https://discord.com/company-information",
+    "ats": {
+      "provider": "greenhouse",
+      "slug": "discord"
+    },
+    "valuations": [],
+    "lat": 37.764159,
+    "lng": -122.402012,
+    "geocodeSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "slug": "airtable",
+    "name": "Airtable",
+    "website": "https://www.airtable.com",
+    "status": "private",
+    "foundedYear": 2012,
+    "address": "1 Front St, Floor 28, San Francisco, CA 94111",
+    "addressSourceUrl": "https://www.airtable.com/company/affiliate-terms",
+    "ats": {
+      "provider": "greenhouse",
+      "slug": "airtable"
+    },
+    "valuations": [
+      {
+        "amountUsd": 11700000000,
+        "asOf": "2021-12-13",
+        "kind": "primary_round",
+        "round": "Series F",
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2021-12-13/airtable-scores-11-7-billion-valuation-plans-europe-expansion"
+      }
+    ],
+    "lat": 37.791882,
+    "lng": -122.398852,
+    "geocodeSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "slug": "brex",
+    "name": "Brex",
+    "website": "https://www.brex.com",
+    "status": "acquired",
+    "foundedYear": null,
+    "address": "270 Brannan St, San Francisco, CA 94107",
+    "addressSourceUrl": "https://therealdeal.com/san-francisco/2025/07/31/brex-leases-100000-square-feet-of-offices-in-san-francisco",
+    "ats": {
+      "provider": "greenhouse",
+      "slug": "brex"
+    },
+    "valuations": [
+      {
+        "amountUsd": 5150000000,
+        "asOf": "2026-01-22",
+        "kind": "acquisition",
+        "round": "Acquired by Capital One",
+        "sourceUrl": "https://capitalone.com/about/newsroom/capital-one-to-acquire-brex/"
+      }
+    ],
+    "lat": 37.782498,
+    "lng": -122.391551,
+    "geocodeSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "slug": "scale-ai",
+    "name": "Scale AI",
+    "website": "https://scale.com",
+    "status": "private",
+    "foundedYear": null,
+    "address": "303 2nd St, Floor 5, San Francisco, CA 94107",
+    "addressSourceUrl": "https://clay.com/dossier/scale-ai-headquarters-office-locations",
+    "ats": {
+      "provider": "greenhouse",
+      "slug": "scaleai"
+    },
+    "valuations": [
+      {
+        "amountUsd": 29000000000,
+        "asOf": "2025-06-12",
+        "kind": "primary_round",
+        "round": "Meta minority investment",
+        "sourceUrl": "https://www.nasdaq.com/press-release/scale-ai-announces-next-phase-companys-evolution-2025-06-12"
+      }
+    ],
+    "lat": 37.784789,
+    "lng": -122.395484,
+    "geocodeSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "slug": "gusto",
+    "name": "Gusto",
+    "website": "https://gusto.com",
+    "status": "private",
+    "foundedYear": 2011,
+    "address": "525 20th St, San Francisco, CA 94107",
+    "addressSourceUrl": "https://www.hrc.org/resources/corporations/gusto-inc.",
+    "ats": {
+      "provider": "greenhouse",
+      "slug": "gusto"
+    },
+    "valuations": [
+      {
+        "amountUsd": 9300000000,
+        "asOf": "2025-06-09",
+        "kind": "tender_offer",
+        "round": "Employee tender",
+        "sourceUrl": "https://fortune.com/2025/06/09/gusto-200-million-plus-tender-offer/"
+      }
+    ],
+    "lat": 37.760572,
+    "lng": -122.385819,
+    "geocodeSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "slug": "mercury",
+    "name": "Mercury",
+    "website": "https://mercury.com",
+    "status": "private",
+    "foundedYear": 2017,
+    "address": "333 Bush St, Suite 1900, San Francisco, CA 94104",
+    "addressSourceUrl": "https://www.cbinsights.com/company/mercury-technologies",
+    "ats": {
+      "provider": "greenhouse",
+      "slug": "mercury"
+    },
+    "valuations": [
+      {
+        "amountUsd": 3500000000,
+        "asOf": "2025-03-26",
+        "kind": "primary_round",
+        "round": "Series C",
+        "sourceUrl": "https://www.businesswire.com/news/home/20250326427283/en"
+      }
+    ],
+    "lat": 37.790575,
+    "lng": -122.403072,
+    "geocodeSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "slug": "chime",
+    "name": "Chime",
+    "website": "https://www.chime.com",
+    "status": "public",
+    "foundedYear": null,
+    "address": "101 California St, Suite 500, San Francisco, CA 94111",
+    "addressSourceUrl": "https://www.sec.gov/Archives/edgar/data/1795586/000162827925000097/filename1.htm",
+    "ats": {
+      "provider": "greenhouse",
+      "slug": "chime"
+    },
+    "valuations": [],
+    "lat": 37.792905,
+    "lng": -122.398113,
+    "geocodeSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "slug": "faire",
+    "name": "Faire",
+    "website": "https://www.faire.com",
+    "status": "private",
+    "foundedYear": 2017,
+    "address": "100 Potrero Ave, San Francisco, CA 94103",
+    "addressSourceUrl": "https://pitchbook.com/profiles/company/174742-39",
+    "ats": {
+      "provider": "greenhouse",
+      "slug": "faire"
+    },
+    "valuations": [
+      {
+        "amountUsd": 5200000000,
+        "asOf": "2025-12-05",
+        "kind": "tender_offer",
+        "round": "Employee tender",
+        "sourceUrl": "https://www.digitalcommerce360.com/2025/12/05/b2b-marketplace-faire-reaches-5-2-billion-valuation/amp/"
+      }
+    ],
+    "lat": 37.768078,
+    "lng": -122.408284,
+    "geocodeSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "slug": "flexport",
+    "name": "Flexport",
+    "website": "https://www.flexport.com",
+    "status": "private",
+    "foundedYear": 2013,
+    "address": "100 California St, Floor 5, San Francisco, CA 94111",
+    "addressSourceUrl": "https://www.flexport.com/company/contact/",
+    "ats": {
+      "provider": "greenhouse",
+      "slug": "flexport"
+    },
+    "valuations": [
+      {
+        "amountUsd": 8000000000,
+        "asOf": "2022-02-07",
+        "kind": "primary_round",
+        "round": "Series E",
+        "sourceUrl": "https://www.flexport.com/blog/flexport-raises-935-million-to-boost-resilience-and-visibility-in-supply-chains/"
+      }
+    ],
+    "lat": 37.793981,
+    "lng": -122.398085,
+    "geocodeSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "slug": "notion",
+    "name": "Notion",
+    "website": "https://www.notion.com",
+    "status": "private",
+    "foundedYear": 2016,
+    "address": "685 Market St, San Francisco, CA 94105",
+    "addressSourceUrl": "https://therealdeal.com/sanfrancisco/2024/11/05/notion-signs-lease-for-headquarters-in-san-francisco",
+    "ats": {
+      "provider": "ashby",
+      "slug": "notion"
+    },
+    "valuations": [
+      {
+        "amountUsd": 11000000000,
+        "asOf": "2026-01-26",
+        "kind": "tender_offer",
+        "round": "Employee tender",
+        "sourceUrl": "https://notion.com/blog/gic-sequoia-index-purchase-notion-shares"
+      }
+    ],
+    "lat": 37.787866,
+    "lng": -122.402841,
+    "geocodeSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "slug": "perplexity",
+    "name": "Perplexity",
+    "website": "https://www.perplexity.ai",
+    "status": "private",
+    "foundedYear": null,
+    "address": "115 Sansome St, Suite 900, San Francisco, CA 94104",
+    "addressSourceUrl": "https://linkedin.com/company/perplexity-ai",
+    "ats": {
+      "provider": "ashby",
+      "slug": "perplexity"
+    },
+    "valuations": [
+      {
+        "amountUsd": 18000000000,
+        "asOf": "2025-07-17",
+        "kind": "primary_round",
+        "round": null,
+        "sourceUrl": "https://www.bloomberg.com/news/articles/2025-07-17/ai-startup-perplexity-valued-at-18-billion-with-new-funding"
+      }
+    ],
+    "lat": 37.791453,
+    "lng": -122.401065,
+    "geocodeSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "slug": "harvey",
+    "name": "Harvey",
+    "website": "https://www.harvey.ai",
+    "status": "private",
+    "foundedYear": null,
+    "address": "201 3rd St, Suite 500, San Francisco, CA 94103",
+    "addressSourceUrl": "https://www.costar.com/article/1668047014/kilroy-realty-notches-win-with-ai-startups-move-to-triple-san-francisco-headquarters",
+    "ats": {
+      "provider": "ashby",
+      "slug": "harvey"
+    },
+    "valuations": [
+      {
+        "amountUsd": 15500000000,
+        "asOf": "2026-09-09",
+        "kind": "primary_round",
+        "round": null,
+        "sourceUrl": "https://www.harvey.ai/blog/harvey-raises-dollar550m-at-a-dollar155b-valuation-to-help-legal-teams-own-their-intelligence"
+      }
+    ],
+    "lat": 37.785075,
+    "lng": -122.399873,
+    "geocodeSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "slug": "sigma-computing",
+    "name": "Sigma Computing",
+    "website": "https://www.sigmacomputing.com",
+    "status": "private",
+    "foundedYear": null,
+    "address": "116 New Montgomery St, Suite 700, San Francisco, CA 94105",
+    "addressSourceUrl": "https://www.sigmacomputing.com/contact",
+    "ats": {
+      "provider": "greenhouse",
+      "slug": "sigmacomputing"
+    },
+    "valuations": [
+      {
+        "amountUsd": 3000000000,
+        "asOf": "2026-05-18",
+        "kind": "primary_round",
+        "round": "Series E",
+        "sourceUrl": "https://www.businesswire.com/news/home/20260518790028/en/"
+      }
+    ],
+    "lat": 37.787194,
+    "lng": -122.400339,
+    "geocodeSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "slug": "rippling",
+    "name": "Rippling",
+    "website": "https://www.rippling.com",
+    "status": "private",
+    "foundedYear": null,
+    "address": "430 California St, Floor 11, San Francisco, CA 94104",
+    "addressSourceUrl": "https://www.rippling.com/company/about",
+    "ats": null,
+    "valuations": [
+      {
+        "amountUsd": 16800000000,
+        "asOf": "2025-05-09",
+        "kind": "primary_round",
+        "round": "Series G",
+        "sourceUrl": "https://techcrunch.com/2025/05/09/rippling-raises-450m-at-a-16-8b-valuation-reveals-yc-is-a-customer"
+      }
+    ],
+    "lat": 37.79325,
+    "lng": -122.401804,
+    "geocodeSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "slug": "retool",
+    "name": "Retool",
+    "website": "https://retool.com",
+    "status": "private",
+    "foundedYear": null,
+    "address": "1550 Bryant St, San Francisco, CA 94103",
+    "addressSourceUrl": "https://linkedin.com/company/tryretool",
+    "ats": null,
+    "valuations": [
+      {
+        "amountUsd": 3200000000,
+        "asOf": "2022-07-28",
+        "kind": "primary_round",
+        "round": "Series C2",
+        "sourceUrl": "https://techcrunch.com/2022/07/28/retool-raises-45m-at-a-3-2b-valuation-to-make-building-custom-software-as-easy-as-buying-off-the-shelf"
+      }
+    ],
+    "lat": 37.767552,
+    "lng": -122.411175,
+    "geocodeSource": "OpenStreetMap Nominatim"
+  },
+  {
+    "slug": "plaid",
+    "name": "Plaid",
+    "website": "https://plaid.com",
+    "status": "private",
+    "foundedYear": null,
+    "address": "1098 Harrison St, San Francisco, CA 94103",
+    "addressSourceUrl": "https://berkeley.vault.com/company-profiles/financial-technology/plaid",
+    "ats": null,
+    "valuations": [
+      {
+        "amountUsd": 8000000000,
+        "asOf": "2026-02-26",
+        "kind": "tender_offer",
+        "round": "Employee liquidity",
+        "sourceUrl": "https://news.crunchbase.com/fintech/plaid-completes-tender-offer-8b-valuation"
+      }
+    ],
+    "lat": 37.776041,
+    "lng": -122.406094,
+    "geocodeSource": "OpenStreetMap Nominatim"
+  }
+]

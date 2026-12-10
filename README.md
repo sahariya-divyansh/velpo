@@ -1,0 +1,66 @@
+# Velpo
+
+A map of San Francisco startups with company details, sourced valuations and open jobs, built for students and job seekers.
+
+## Architecture
+
+A modular monolith: one deployable web app plus a separate ingestion worker that shares the same domain code.
+
+```mermaid
+flowchart LR
+  subgraph Web["Next.js web (stateless)"]
+    UI[UI / pages] --> API[API routes]
+    API --> SVC[services]
+  end
+  subgraph Worker["Ingestion worker (separate process)"]
+    SYNC[sync scheduler] --> ADP[ATS adapters<br/>Greenhouse · Lever · Ashby]
+    SYNC --> SVC2[services]
+  end
+  SVC --> REPO[repositories]
+  SVC2 --> REPO
+  REPO --> PG[(Postgres + PostGIS)]
+  SVC --> REDIS[(Redis cache)]
+  GHA[GitHub Actions<br/>every 6h] --> SYNC
+  CDN[CDN] --> UI
+```
+
+Layers live in `src/`:
+
+| Layer | Path | Responsibility |
+|---|---|---|
+| domain | `src/domain` | Types, Zod schemas, pure rules (e.g. valuation display) |
+| repositories | `src/repositories` | All SQL; idempotent upserts |
+| services | `src/services` | Use cases built from domain and repositories |
+| db | `src/db` | Drizzle schema and pooled client |
+| api / ui | `src/app` | Next.js routes and pages |
+
+## Data rules
+
+- Each company record has an address with a source URL. Coordinates come from OpenStreetMap Nominatim, and the seed rejects any point outside San Francisco.
+- Each valuation has `source_url` and `as_of`, and the database enforces both. A company with no sourced valuation shows **Undisclosed**.
+- Companies, addresses and figures are never invented. Seed data is in [data/companies.json](data/companies.json).
+
+## Local development
+
+Requires Node 24, pnpm and Docker.
+
+```sh
+cp .env.example .env
+docker compose up -d          # Postgres+PostGIS, Redis
+pnpm install
+pnpm db:migrate
+pnpm db:seed
+pnpm dev
+```
+
+Tests:
+
+```sh
+pnpm test        # unit tests
+pnpm test:int    # integration tests (needs a migrated database)
+pnpm lint && pnpm typecheck
+```
+
+## Decisions
+
+See [docs/adr](docs/adr).
