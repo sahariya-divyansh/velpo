@@ -1,0 +1,59 @@
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<500' p(95)=61.76ms
+
+      {kind:api}
+      ✓ 'p(95)<500' p(95)=65.67ms
+
+      {kind:page}
+      ✓ 'p(95)<500' p(95)=37.68ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 148985  438.826908/s
+    checks_succeeded...: 100.00% 148985 out of 148985
+    checks_failed......: 0.00%   0 out of 148985
+
+    ✓ home 200
+    ✓ map 200
+    ✓ autocomplete 200
+    ✓ company 200
+    ✓ jobs 200
+    ✓ company page 200
+    ✓ job search 200
+    ✓ page 2 ok
+
+    CUSTOM
+    journey_duration...............: avg=6.02s   min=3.1s    med=5.92s   p(90)=7.78s   p(95)=8.51s   p(99)=9.67s   max=11s     
+    rate_limited...................: 0.00%  0 out of 148985
+
+    HTTP
+    http_req_duration..............: avg=22.21ms min=504.1µs med=16.41ms p(90)=48.05ms p(95)=61.76ms p(99)=93.17ms max=312.91ms
+      { expected_response:true }...: avg=22.21ms min=504.1µs med=16.41ms p(90)=48.05ms p(95)=61.76ms p(99)=93.17ms max=312.91ms
+      { kind:api }.................: avg=24.46ms min=504.1µs med=18.63ms p(90)=51.79ms p(95)=65.67ms p(99)=96.48ms max=312.91ms
+      { kind:page }................: avg=13.57ms min=504.8µs med=10.05ms p(90)=29.58ms p(95)=37.68ms p(99)=56.56ms max=239.46ms
+    http_req_failed................: 0.00%  0 out of 148985
+    http_reqs......................: 148985 438.826908/s
+
+    EXECUTION
+    iteration_duration.............: avg=9.52s   min=5.2s    med=9.43s   p(90)=11.63s  p(95)=12.31s  p(99)=13.62s  max=15.53s  
+    iterations.....................: 25702  75.70379/s
+    vus............................: 3      min=3           max=1000
+    vus_max........................: 1000   min=1000        max=1000
+
+    NETWORK
+    data_received..................: 1.1 GB 3.3 MB/s
+    data_sent......................: 22 MB  64 kB/s
+
+
+

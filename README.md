@@ -86,6 +86,12 @@ Map tiles: [OpenFreeMap](https://openfreemap.org) © OpenMapTiles, with data fro
 
 The caching layers and rate limiting are described in [ADR 0005](docs/adr/0005-api-and-caching.md).
 
+## Quality
+
+- **CI:** GitHub Actions runs lint, typecheck and unit tests, then integration and e2e tests against Postgres and Redis service containers.
+- **Load test:** at 1,000 concurrent users on one local instance, p95 was 62 ms with 0% errors. Results and methodology, including a run that failed because of the test setup, are in [load/RESULTS.md](load/RESULTS.md).
+- **Health:** `GET /api/health` reports the database, Redis and job freshness.
+
 ## Decisions
 
 See [docs/adr](docs/adr).

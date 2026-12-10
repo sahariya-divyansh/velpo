@@ -203,6 +203,12 @@ export async function dataVersion(): Promise<string> {
   return Buffer.from(r?.v ?? "0").toString("base64url");
 }
 
+export async function lastSuccessfulSync(): Promise<string | null> {
+  const [r] = await sqlClient()<Array<{ t: string | null }>>`
+    select max(last_success_at)::text as t from company_ats_boards where active`;
+  return r?.t ? new Date(r.t).toISOString() : null;
+}
+
 export async function pingDb(): Promise<void> {
   await sqlClient()`select 1`;
 }

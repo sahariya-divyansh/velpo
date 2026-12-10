@@ -132,6 +132,24 @@ describe("GET /api/map and /api/autocomplete", () => {
   });
 });
 
+describe("GET /api/health", () => {
+  it("reports db, redis and job freshness", async () => {
+    const { GET: health } = await import("@/app/api/health/route");
+    const res = await health();
+    const body = (await res.json()) as { db: string; jobs: { fresh: boolean; lastSuccessfulSync: string | null } };
+    expect(res.status).toBe(200);
+    expect(body.db).toBe("ok");
+    expect(body.jobs.lastSuccessfulSync).toBeTruthy();
+    expect(body.jobs.fresh).toBe(true);
+  });
+
+  it("adds request id and server timing to API responses", async () => {
+    const res = await companies(req("/api/companies", { "x-request-id": "test-123" }), noCtx);
+    expect(res.headers.get("x-request-id")).toBe("test-123");
+    expect(res.headers.get("server-timing")).toMatch(/^app;dur=\d+/);
+  });
+});
+
 describe("cache", () => {
   it("collapses concurrent misses into one load (stampede protection)", async () => {
     let loads = 0;

@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
 import { logger } from "@/lib/logger";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
@@ -45,7 +45,13 @@ export function api<C>(opts: Opts, handler: Handler<C>): Handler<C> {
       }
       for (const [k, v] of Object.entries(rlHeaders)) res.headers.set(k, v);
     }
-    logger.info({ route: opts.name, method: req.method, status: res.status, ms: Date.now() - started }, "request");
+    const ms = Date.now() - started;
+    const requestId = req.headers.get("x-request-id") ?? req.headers.get("x-vercel-id") ?? randomUUID();
+    res.headers.set("X-Request-Id", requestId);
+    res.headers.set("Server-Timing", `app;dur=${ms}`);
+    const log = { route: opts.name, method: req.method, status: res.status, ms, requestId };
+    if (res.status >= 500 || ms > 1000) logger.warn(log, "request");
+    else logger.info(log, "request");
     return res;
   };
 }
