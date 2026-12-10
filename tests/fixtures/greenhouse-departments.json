@@ -1,0 +1,74 @@
+{
+  "departments": [
+    {
+      "id": 4074069002,
+      "name": "Accounting",
+      "parent_id": 4094262002,
+      "child_ids": [],
+      "jobs": [
+        {
+          "absolute_url": "https://job-boards.greenhouse.io/discord/jobs/8907804002",
+          "internal_job_id": 6568553002,
+          "location": {
+            "name": "San Francisco Bay Area"
+          },
+          "id": 8907804002,
+          "updated_at": "2026-12-08T14:53:31-05:00",
+          "requisition_id": "R-107465",
+          "title": "Senior Manager, Global Indirect Tax",
+          "company_name": "Discord",
+          "first_published": "2026-11-03T18:32:06-05:00",
+          "language": "en",
+          "application_deadline": null
+        }
+      ]
+    },
+    {
+      "id": 4099568002,
+      "name": "Advertising Solutions",
+      "parent_id": 4109059002,
+      "child_ids": [],
+      "jobs": [
+        {
+          "absolute_url": "https://job-boards.greenhouse.io/discord/jobs/8927168002",
+          "education": "education_optional",
+          "internal_job_id": 6577170002,
+          "location": {
+            "name": "San Francisco Bay Area, Los Angeles"
+          },
+          "id": 8927168002,
+          "updated_at": "2026-12-08T14:53:31-05:00",
+          "requisition_id": "R-107471",
+          "title": "Account Executive, Mobile Gaming & Apps",
+          "company_name": "Discord",
+          "first_published": "2026-11-13T15:33:44-05:00",
+          "language": "en",
+          "application_deadline": null
+        },
+        {
+          "absolute_url": "https://job-boards.greenhouse.io/discord/jobs/8935135002",
+          "education": "education_optional",
+          "internal_job_id": 6580407002,
+          "location": {
+            "name": "San Francisco Bay Area, Los Angeles, New York"
+          },
+          "id": 8935135002,
+          "updated_at": "2026-12-08T14:53:31-05:00",
+          "requisition_id": "R-107487",
+          "title": "Manager, Sales - Tech & Telco",
+          "company_name": "Discord",
+          "first_published": "2026-11-17T19:55:41-05:00",
+          "language": "en",
+          "application_deadline": null
+        }
+      ]
+    },
+    {
+      "id": 0,
+      "name": "No Department",
+      "parent_id": null,
+      "child_ids": [],
+      "jobs": []
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "4e731d11-c3d4-43fd-b292-966129e1bfc2",
+    "text": "Deployment Infrastructure Engineer",
+    "hostedUrl": "https://jobs.lever.co/rigetti/4e731d11-c3d4-43fd-b292-966129e1bfc2",
+    "applyUrl": "https://jobs.lever.co/rigetti/4e731d11-c3d4-43fd-b292-966129e1bfc2/apply",
+    "createdAt": 1792024239245,
+    "workplaceType": "hybrid",
+    "categories": {
+      "commitment": "Full-time",
+      "department": "Systems & Services",
+      "location": "Berkeley, CA or Fremont, CA",
+      "team": "Infrastructure Engineering",
+      "allLocations": [
+        "Berkeley, CA or Fremont, CA"
+      ]
+    }
+  },
+  {
+    "id": "b4a3fd1d-d81a-4bdd-9024-c3500b1acfd1",
+    "text": "Facilities Coordinator",
+    "hostedUrl": "https://jobs.lever.co/rigetti/b4a3fd1d-d81a-4bdd-9024-c3500b1acfd1",
+    "applyUrl": "https://jobs.lever.co/rigetti/b4a3fd1d-d81a-4bdd-9024-c3500b1acfd1/apply",
+    "createdAt": 1791319592857,
+    "workplaceType": "onsite",
+    "categories": {
+      "commitment": "Full-time",
+      "department": "Fabrication",
+      "location": "Berkeley, CA",
+      "team": "Equipment, Facilities & EHS",
+      "allLocations": [
+        "Berkeley, CA"
+      ]
+    }
+  },
+  {
+    "id": "2ba95ee4-cb4f-4c9f-85a1-edbfdcf0bbb7",
+    "text": "Future Open Position",
+    "hostedUrl": "https://jobs.lever.co/rigetti/2ba95ee4-cb4f-4c9f-85a1-edbfdcf0bbb7",
+    "applyUrl": "https://jobs.lever.co/rigetti/2ba95ee4-cb4f-4c9f-85a1-edbfdcf0bbb7/apply",
+    "createdAt": 1584038520309,
+    "workplaceType": "hybrid",
+    "categories": {
+      "commitment": "Full-time (Remote)",
+      "location": "United States",
+      "team": "General",
+      "allLocations": [
+        "United States"
+      ]
+    }
+  }
+]

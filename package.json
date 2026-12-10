@@ -14,7 +14,8 @@
     "db:migrate": "tsx --env-file=.env scripts/migrate.ts",
     "db:seed": "tsx --env-file=.env scripts/seed.ts",
     "geocode": "tsx scripts/geocode.ts",
-    "test:int": "vitest run --config vitest.int.config.ts"
+    "test:int": "vitest run --config vitest.int.config.ts",
+    "worker:sync": "tsx --env-file=.env worker/sync.ts"
   },
   "dependencies": {
     "drizzle-orm": "^0.45.4",
@@ -36,5 +37,6 @@
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
-  }
+  },
+  "packageManager": "pnpm@10.33.0"
 }

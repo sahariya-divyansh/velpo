@@ -53,6 +53,15 @@ pnpm db:seed
 pnpm dev
 ```
 
+Job sync (the worker runs as a separate process; GitHub Actions starts it every 6 hours):
+
+```sh
+pnpm worker:sync          # skips boards that synced successfully in the last hour
+pnpm worker:sync --force
+```
+
+The scheduled workflow skips itself until the `DATABASE_URL` repository secret is set. That secret is added at deploy time in phase 5.
+
 Tests:
 
 ```sh

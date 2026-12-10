@@ -1,0 +1,48 @@
+name: Sync jobs
+
+on:
+  schedule:
+    - cron: "17 */6 * * *" # every 6 hours (off the hour to avoid peak scheduler load)
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Ignore the 1h min interval"
+        type: boolean
+        default: false
+
+concurrency:
+  group: sync-jobs
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      LOG_LEVEL: info
+    steps:
+      - name: Check configuration
+        id: cfg
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::notice::DATABASE_URL secret not set yet; skipping sync (set it after deploy)."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.skip != 'true'
+      - uses: pnpm/action-setup@v4
+        if: steps.cfg.outputs.skip != 'true'
+      - uses: actions/setup-node@v4
+        if: steps.cfg.outputs.skip != 'true'
+        with:
+          node-version: 24
+          cache: pnpm
+      - if: steps.cfg.outputs.skip != 'true'
+        run: pnpm install --frozen-lockfile
+      - name: Sync
+        if: steps.cfg.outputs.skip != 'true'
+        run: pnpm exec tsx worker/sync.ts ${{ inputs.force && '--force' || '' }}
