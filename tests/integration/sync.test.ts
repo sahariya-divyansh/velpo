@@ -4,7 +4,7 @@ import { db, sqlClient } from "@/db/client";
 import type { NormalizedJob } from "@/domain/job";
 import type { AtsAdapter, AtsProvider } from "@/ingestion/adapter";
 import { createLogger } from "@/lib/logger";
-import { listActiveBoards } from "@/repositories/jobs";
+import type { BoardRow } from "@/repositories/jobs";
 import { seedCompanies } from "@/services/seed";
 import { EMPTY_GUARD_MIN_OPEN, syncBoard } from "@/services/sync";
 
@@ -25,18 +25,24 @@ const adapters = { greenhouse: fake, ashby: fake, lever: fake } as Record<AtsPro
 const deps = () => ({ db: db(), adapters, logger: createLogger("test") });
 
 describe("syncBoard", () => {
-  let board: Awaited<ReturnType<typeof listActiveBoards>>[number];
+  let board: BoardRow;
 
   beforeAll(async () => {
     await seedCompanies(db(), JSON.parse(readFileSync("data/companies.json", "utf8")));
-    const boards = await listActiveBoards(db());
-    board = boards.find((b) => b.boardSlug === "discord")!;
+    // A throwaway board so tests never touch real synced jobs.
+    const sql = sqlClient();
+    await sql`delete from company_ats_boards where board_slug = 'velpo-test-board'`;
+    const [b] = await sql`
+      insert into company_ats_boards (company_id, provider, board_slug, active)
+      select id, 'lever', 'velpo-test-board', false from companies where slug = 'discord'
+      returning id, company_id`;
+    board = { id: b!.id, companyId: b!.company_id, provider: "lever", boardSlug: "velpo-test-board", lastSuccessAt: null };
   });
   beforeEach(async () => {
     await sqlClient()`delete from jobs where board_id = ${board.id}`;
   });
   afterAll(async () => {
-    await sqlClient()`delete from jobs where board_id = ${board.id}`;
+    await sqlClient()`delete from company_ats_boards where id = ${board.id}`;
     await sqlClient().end();
   });
 

@@ -5,6 +5,8 @@
  */
 import { db, sqlClient } from "@/db/client";
 import { adapters } from "@/ingestion/registry";
+import { invalidateAll } from "@/lib/cache";
+import { closeRedis } from "@/lib/redis";
 import { createLogger } from "@/lib/logger";
 import { syncAll } from "@/services/sync";
 
@@ -27,14 +29,39 @@ async function main(): Promise<number> {
     );
     const failed = results.filter((r) => !r.ok).length;
     logger.info({ boards: results.length, failed }, "sync finished");
+    if (results.some((r) => r.ok)) await afterSync();
     return results.length > 0 && failed / results.length > 0.5 ? 1 : 0;
   } finally {
     await sql`select pg_advisory_unlock(${LOCK_KEY})`;
   }
 }
 
+/** Clear Redis directly, then ask the web app to regenerate ISR pages (if configured). */
+async function afterSync(): Promise<void> {
+  try {
+    const cleared = await invalidateAll();
+    logger.info({ cleared }, "cache invalidated");
+  } catch (err) {
+    logger.warn({ err: err instanceof Error ? err.message : String(err) }, "cache invalidation failed");
+  }
+  const site = process.env.SITE_URL;
+  const secret = process.env.REVALIDATE_SECRET;
+  if (!site || !secret) return;
+  try {
+    const res = await fetch(new URL("/api/revalidate", site), {
+      method: "POST",
+      headers: { Authorization: `Bearer ${secret}` },
+      signal: AbortSignal.timeout(10_000),
+    });
+    logger.info({ status: res.status }, "revalidate called");
+  } catch (err) {
+    logger.warn({ err: err instanceof Error ? err.message : String(err) }, "revalidate call failed");
+  }
+}
+
 main()
   .then(async (code) => {
+    await closeRedis();
     await sqlClient().end();
     process.exit(code);
   })

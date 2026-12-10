@@ -70,6 +70,19 @@ pnpm test:int    # integration tests (needs a migrated database)
 pnpm lint && pnpm typecheck
 ```
 
+## API
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/companies` | Company list, with optional `bbox`, `status` and `hiring` filters |
+| `GET /api/companies/:slug` | Company detail, valuation history (with sources) and departments |
+| `GET /api/jobs` | Open jobs, filterable by `company`, `q`, `remote` and `department`, with cursor pagination |
+| `GET /api/map` | GeoJSON for the map |
+| `GET /api/autocomplete?q=` | Suggestions for companies and job titles |
+| `GET /api/health` | Database and Redis status |
+
+The caching layers and rate limiting are described in [ADR 0005](docs/adr/0005-api-and-caching.md).
+
 ## Decisions
 
 See [docs/adr](docs/adr).

@@ -13,6 +13,7 @@ export function sqlClient() {
     max: Number(process.env.DB_POOL_MAX ?? 10),
     idle_timeout: 20,
     connect_timeout: 5,
+    connection: { statement_timeout: Number(process.env.DB_STATEMENT_TIMEOUT_MS ?? 5000) },
   });
   return globalThis.__velpoSql;
 }
