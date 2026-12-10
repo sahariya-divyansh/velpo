@@ -67,8 +67,11 @@ Tests:
 ```sh
 pnpm test        # unit tests
 pnpm test:int    # integration tests (needs a migrated database)
+pnpm build && pnpm test:e2e   # Playwright, desktop and mobile (first time: npx playwright install chromium)
 pnpm lint && pnpm typecheck
 ```
+
+Map tiles: [OpenFreeMap](https://openfreemap.org) © OpenMapTiles, with data from OpenStreetMap.
 
 ## API
 

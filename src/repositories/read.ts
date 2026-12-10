@@ -12,6 +12,8 @@ export type CompanySummary = {
   lat: number;
   lng: number;
   openJobs: number;
+  /** False when we have no public job board for this company (job count unknown, not zero). */
+  jobsTracked: boolean;
   valuation: ValuationDisplay;
 };
 
@@ -40,7 +42,7 @@ const day = (v: unknown): string => String(v).slice(0, 10);
 
 type CompanyRow = {
   slug: string; name: string; website: string; status: CompanySummary["status"]; founded_year: number | null;
-  address: string; lat: number; lng: number; open_jobs: number;
+  address: string; lat: number; lng: number; open_jobs: number; tracked: boolean;
   v_amount: number | null; v_as_of: string | null; v_source: string | null;
 };
 
@@ -55,6 +57,7 @@ function toSummary(r: CompanyRow): CompanySummary {
     lat: r.lat,
     lng: r.lng,
     openJobs: r.open_jobs,
+    jobsTracked: r.tracked,
     valuation:
       r.status === "public" || r.v_amount == null
         ? latestValuation([])
@@ -71,6 +74,7 @@ export async function listCompanies(bbox?: Bbox): Promise<CompanySummary[]> {
     select c.slug, c.name, c.website, c.status, c.founded_year, c.address,
            ST_Y(c.location) as lat, ST_X(c.location) as lng,
            coalesce(j.n, 0)::int as open_jobs,
+           exists(select 1 from company_ats_boards b where b.company_id = c.id and b.active) as tracked,
            v.amount_usd::float8 as v_amount, v.as_of::text as v_as_of, v.source_url as v_source
     from companies c
     left join lateral (
@@ -90,6 +94,7 @@ export async function getCompany(slug: string): Promise<CompanyDetail | null> {
     select c.id, c.slug, c.name, c.website, c.status, c.founded_year, c.address, c.address_source_url,
            ST_Y(c.location) as lat, ST_X(c.location) as lng,
            (select count(*) from jobs where company_id = c.id and status = 'open')::int as open_jobs,
+           exists(select 1 from company_ats_boards b where b.company_id = c.id and b.active) as tracked,
            null::float8 as v_amount, null::text as v_as_of, null::text as v_source
     from companies c where c.slug = ${slug}`;
   if (!row) return null;

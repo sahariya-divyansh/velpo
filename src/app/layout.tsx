@@ -1,14 +1,20 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Schibsted_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
+import "./globals.css";
+
+const sans = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Velpo — San Francisco startups, valuations and open jobs",
-  description: "Map of San Francisco startups with sourced valuations and live job openings.",
+  title: "Velpo: San Francisco startups hiring now",
+  description: "Map of San Francisco startups with sourced valuations and their open jobs, updated every 6 hours.",
 };
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f7f9fa" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={sans.variable}>
       <body>{children}</body>
     </html>
   );
