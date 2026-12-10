@@ -1,5 +1,6 @@
 import { formatUsd } from "@/domain/company";
 import { JobList } from "./JobList";
+import { AlertButton } from "./session";
 import { jobCount, VALUATION_KIND_LABEL, type CompanyDetail } from "./types";
 
 function fmtDate(d: string) {
@@ -63,6 +64,7 @@ export function CompanyDetailView({ c, remote, headingLevel = 2 }: { c: CompanyD
       )}
 
       <h3 className="section-title">Open roles</h3>
+      {c.jobsTracked && <AlertButton company={c.slug} remote={remote} label={`Email me new roles at ${c.name}`} />}
       <JobList company={c.slug} remote={remote} />
 
       {c.valuations.length > 0 && (

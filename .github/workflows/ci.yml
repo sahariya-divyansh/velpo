@@ -44,6 +44,9 @@ jobs:
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U velpo" --health-interval 2s --health-timeout 5s --health-retries 30
+      mailpit:
+        image: axllent/mailpit:latest
+        ports: ["1025:1025", "8025:8025"]
       redis:
         image: redis:7-alpine
         ports: ["6379:6379"]
@@ -55,7 +58,10 @@ jobs:
       LOG_LEVEL: warn
       # Throwaway values for the ephemeral CI database only (not real secrets).
       APP_SECRET: ci-only-app-secret-not-used-anywhere-else-0000
-      ADMIN_PASSWORD: ci-only-admin-password
+      ADMIN_EMAILS: admin@ci.velpo
+      SMTP_URL: smtp://localhost:1025
+      EMAIL_FROM: Velpo CI <ci@velpo.local>
+      SITE_URL: http://localhost:3100
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

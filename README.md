@@ -46,7 +46,7 @@ Requires Node 24, pnpm and Docker.
 
 ```sh
 cp .env.example .env
-docker compose up -d          # Postgres+PostGIS, Redis
+docker compose up -d          # Postgres+PostGIS, Redis, Mailpit (local email inbox)
 pnpm install
 pnpm db:migrate
 pnpm db:seed
@@ -89,7 +89,8 @@ The caching layers and rate limiting are described in [ADR 0005](docs/adr/0005-a
 ## Contributions and admin
 
 - **Public forms:** visitors can submit a startup at `/submit` or report an error from any company page. Nothing changes on the site until an editor approves it.
-- **Admin:** editors review submissions at `/admin`, which needs `ADMIN_PASSWORD` and `APP_SECRET`. Approved changes are validated with the same source rules as the seed data and recorded in an audit log. "Export companies.json" downloads the current data so it can be committed back to the repository.
+- **Accounts:** visitors sign in with an emailed link; there are no passwords. Signed-in users can save jobs and get daily email alerts for a company or a search. Locally, emails go to Mailpit at http://localhost:8025, and nothing is sent to real inboxes. See [ADR 0009](docs/adr/0009-accounts-saved-jobs-alerts.md).
+- **Admin:** editors review submissions at `/admin`. Admin access comes from listing the editor's email in `ADMIN_EMAILS`. Approved changes are validated with the same source rules as the seed data and recorded in an audit log. "Export companies.json" downloads the current data so it can be committed back to the repository.
 - **Seeding:** `pnpm db:seed` only inserts companies that are missing, so admin edits survive. `pnpm db:seed --force` resets every company to the file.
 - **Analytics:** first-party and cookieless, and nothing is recorded when the browser sends Do Not Track or Global Privacy Control. See [ADR 0008](docs/adr/0008-seo-analytics-submissions.md).
 

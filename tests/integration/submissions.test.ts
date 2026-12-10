@@ -4,6 +4,7 @@ import { ZodError } from "zod";
 
 process.env.DATABASE_URL ??= "postgres://velpo:velpo@localhost:5432/velpo";
 process.env.APP_SECRET ??= "integration-test-secret-0123456789abcdef";
+process.env.ADMIN_EMAILS = "admin@test.velpo";
 delete process.env.REDIS_URL; // exercise the no-Redis path (memory rate limiter)
 
 vi.mock("next/headers", () => ({ cookies: vi.fn(), headers: vi.fn() }));
@@ -13,7 +14,7 @@ const { db, sqlClient } = await import("@/db/client");
 const { seedCompanies } = await import("@/services/seed");
 const { approveSubmission, rejectSubmission, submit, SubmissionError } = await import("@/services/submissions");
 const { exportCompanies } = await import("@/repositories/companies");
-const { createSessionToken } = await import("@/lib/admin-auth");
+const { signInAs } = await import("./helpers");
 const { POST: postSubmission } = await import("@/app/api/submissions/route");
 const { POST: postEvent } = await import("@/app/api/events/route");
 const { GET: exportRoute } = await import("@/app/api/admin/export/route");
@@ -159,7 +160,11 @@ describe("GET /api/admin/export", () => {
   it("requires an admin session", async () => {
     const anon = await exportRoute(new Request("http://localhost/api/admin/export"), noCtx);
     expect(anon.status).toBe(401);
-    const ok = await exportRoute(new Request("http://localhost/api/admin/export", { headers: { cookie: `velpo_admin=${createSessionToken()}` } }), noCtx);
+    const user = await signInAs("someone@test.velpo");
+    const notAdmin = await exportRoute(new Request("http://localhost/api/admin/export", { headers: { cookie: `velpo_session=${user}` } }), noCtx);
+    expect(notAdmin.status).toBe(401);
+    const admin = await signInAs("admin@test.velpo");
+    const ok = await exportRoute(new Request("http://localhost/api/admin/export", { headers: { cookie: `velpo_session=${admin}` } }), noCtx);
     expect(ok.status).toBe(200);
     const body = (await ok.json()) as unknown[];
     expect(body).toHaveLength(20);

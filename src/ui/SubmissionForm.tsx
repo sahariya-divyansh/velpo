@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useHydrated } from "@/ui/useHydrated";
 import { CORRECTION_FIELDS } from "@/domain/submission";
 
 type Props =
@@ -21,6 +22,8 @@ type State = { phase: "idle" | "sending" | "sent"; error: string | null };
 
 export function SubmissionForm(props: Props) {
   const [s, setS] = useState<State>({ phase: "idle", error: null });
+  // Until hydrated, a click would do a native GET submit and put the fields (including email) in the URL.
+  const hydrated = useHydrated();
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -71,7 +74,7 @@ export function SubmissionForm(props: Props) {
   }
 
   return (
-    <form className="form" onSubmit={onSubmit} noValidate={false}>
+    <form className="form" method="post" onSubmit={onSubmit}>
       {props.kind === "new_company" ? (
         <>
           <label className="field">
@@ -126,7 +129,7 @@ export function SubmissionForm(props: Props) {
         <input name="website2" tabIndex={-1} autoComplete="off" />
       </label>
       {s.error && <p className="notice" role="alert">{s.error}</p>}
-      <button type="submit" className="btn btn--solid" disabled={s.phase === "sending"}>
+      <button type="submit" className="btn btn--solid" disabled={!hydrated || s.phase === "sending"}>
         {s.phase === "sending" ? "Sending…" : props.kind === "new_company" ? "Submit startup" : "Send report"}
       </button>
     </form>

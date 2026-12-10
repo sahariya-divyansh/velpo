@@ -8,6 +8,7 @@ import { JobList } from "./JobList";
 import { track } from "./analytics";
 import { SearchBox } from "./SearchBox";
 import { SiteFooter } from "./SiteFooter";
+import { AccountLink, AlertButton } from "./session";
 import {
   DEFAULT_FILTERS, filterCompanies, jobCount, valuationLine, type CompanyDetail, type CompanySummary, type Filters,
 } from "./types";
@@ -99,6 +100,7 @@ export function Explorer({ initial }: Props) {
             <span className="brand__meta num">
               {companies.length} SF startups, {totalJobs.toLocaleString("en-US")} open roles
             </span>
+            <AccountLink />
           </div>
           <SearchBox
             value={text}
@@ -144,6 +146,7 @@ export function Explorer({ initial }: Props) {
           ) : jobQuery ? (
             <div className="detail">
               <h2 className="section-title">Roles matching “{jobQuery}”</h2>
+              <AlertButton key={jobQuery} q={jobQuery} remote={filters.remote} label={`Email me new “${jobQuery}” roles`} />
               <JobList q={jobQuery} remote={filters.remote} showCompany />
             </div>
           ) : visible.length === 0 ? (

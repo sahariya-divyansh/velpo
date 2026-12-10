@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { track } from "./analytics";
+import { SaveButton } from "./session";
 import type { JobItem } from "./types";
 
 type Props = {
@@ -77,7 +78,7 @@ function JobListInner(props: Props) {
     <div aria-busy={s.loading}>
       <ul className="jobs">
         {s.items.map((j) => (
-          <li key={j.id} className="job">
+          <li key={j.id} className="job job--row">
             <a href={j.url} target="_blank" rel="noopener noreferrer" onClick={() => track("job_click", { slug: j.company.slug })}>
               <div className="job__title">{j.title}</div>
               <div className="job__meta">
@@ -85,6 +86,7 @@ function JobListInner(props: Props) {
                 {[j.locationText, j.remote ? "Remote" : null, postedLabel(j.postedAt)].filter(Boolean).join(". ")}
               </div>
             </a>
+            <SaveButton jobId={j.id} title={j.title} />
           </li>
         ))}
       </ul>

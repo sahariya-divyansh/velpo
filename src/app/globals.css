@@ -261,3 +261,18 @@ a.row { text-decoration: none; }
   .form--grid { grid-template-columns: 1fr; }
   .kv > div { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* ---------- Accounts ---------- */
+.account-link { font-size: var(--step--1); white-space: nowrap; min-width: 3.5em; text-align: right; }
+.brand { flex-wrap: wrap; }
+.brand__meta { flex: 1; text-align: right; }
+.job--row { display: flex; align-items: center; gap: 12px; }
+.job--row > a:not(.save), .job--row > div { flex: 1; min-width: 0; }
+.job--row > .save { flex: none; }
+.save {
+  font: inherit; font-size: var(--step--1); padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; text-decoration: none; white-space: nowrap;
+}
+.save[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.alert-cta { margin: 4px 0 12px; font-size: var(--step--1); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.alert-cta .btn { margin-top: 0; font-size: var(--step--1); padding: 6px 12px; }

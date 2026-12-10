@@ -14,5 +14,8 @@ services:
   redis:
     image: redis:7-alpine
     ports: ["6379:6379"]
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["1025:1025", "8025:8025"] # SMTP, web inbox at http://localhost:8025
 volumes:
   pgdata:

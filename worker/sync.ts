@@ -7,6 +7,8 @@ import { db, sqlClient } from "@/db/client";
 import { adapters } from "@/ingestion/registry";
 import { invalidateAll } from "@/lib/cache";
 import { pruneEvents } from "@/repositories/analytics";
+import { runAlertDigests } from "@/services/alert-digest";
+import { pruneAuth } from "@/services/auth";
 import { closeRedis } from "@/lib/redis";
 import { createLogger } from "@/lib/logger";
 import { syncAll } from "@/services/sync";
@@ -32,6 +34,11 @@ async function main(): Promise<number> {
     logger.info({ boards: results.length, failed }, "sync finished");
     if (results.some((r) => r.ok)) await afterSync();
     await pruneEvents(db()).catch((err: unknown) => logger.warn({ err: String(err) }, "analytics prune failed"));
+    await pruneAuth(db()).catch((err: unknown) => logger.warn({ err: String(err) }, "auth prune failed"));
+    if (!process.argv.includes("--no-alerts")) {
+      const digest = await runAlertDigests(db(), { logger });
+      logger.info(digest, "alert digests");
+    }
     return results.length > 0 && failed / results.length > 0.5 ? 1 : 0;
   } finally {
     await sql`select pg_advisory_unlock(${LOCK_KEY})`;

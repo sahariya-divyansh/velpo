@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { requireAdmin } from "@/lib/admin-auth";
-import { logout } from "../actions";
+import { signOut } from "@/app/account/actions";
 
 export const metadata: Metadata = { title: "Admin | Velpo", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -16,7 +16,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
         <nav className="admin__nav">
           <Link href="/">View site</Link>
           <a href="/api/admin/export">Export companies.json</a>
-          <form action={logout}>
+          <form action={signOut}>
             <button type="submit" className="linklike">Sign out</button>
           </form>
         </nav>

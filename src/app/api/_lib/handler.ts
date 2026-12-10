@@ -15,7 +15,26 @@ type Opts = {
   windowSec?: number;
   /** Route name for logs and the rate-limit bucket. */
   name: string;
+  /** Skip the same-origin check for state-changing requests (e.g. RFC 8058 one-click unsubscribe from mail clients). */
+  allowCrossSite?: boolean;
 };
+
+/**
+ * CSRF defense for state-changing requests, on top of SameSite cookies: reject
+ * browser requests whose Origin (or Sec-Fetch-Site) says they came from another site.
+ */
+export function sameOrigin(req: Request): boolean {
+  if (req.method === "GET" || req.method === "HEAD" || req.method === "OPTIONS") return true;
+  const site = req.headers.get("sec-fetch-site");
+  if (site && site !== "same-origin" && site !== "none") return false;
+  const origin = req.headers.get("origin");
+  if (!origin) return true; // non-browser clients; cookies aren't attached cross-site anyway
+  try {
+    return new URL(origin).host === (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? new URL(req.url).host);
+  } catch {
+    return false;
+  }
+}
 
 type Handler<C> = (req: Request, ctx: C) => Promise<Response>;
 
@@ -33,6 +52,8 @@ export function api<C>(opts: Opts, handler: Handler<C>): Handler<C> {
     let res: Response;
     if (!rl.ok) {
       res = errorJson(429, "rate_limited", "Too many requests", { ...rlHeaders, "Retry-After": String(rl.resetSec) });
+    } else if (!opts.allowCrossSite && !sameOrigin(req)) {
+      res = errorJson(403, "cross_site", "Cross-site requests are not allowed");
     } else {
       try {
         res = await handler(req, ctx);

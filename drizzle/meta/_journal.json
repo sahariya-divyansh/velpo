@@ -29,6 +29,20 @@
       "when": 1796903527095,
       "tag": "0003_submissions_analytics_audit",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796916287105,
+      "tag": "0004_accounts_saved_alerts",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796916389983,
+      "tag": "0005_alerts_drop_unsub_hash",
+      "breakpoints": true
     }
   ]
 }

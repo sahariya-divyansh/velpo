@@ -27,7 +27,7 @@ test.describe("SEO", () => {
 test.describe("report an error", () => {
   // Fresh client IP per test so repeated local runs don't hit the 5-per-hour submission limit.
   test.beforeEach(async ({ page }) => {
-    await page.setExtraHTTPHeaders({ "x-forwarded-for": `192.0.2.${Math.floor(Math.random() * 250) + 1}` });
+    await page.setExtraHTTPHeaders({ "x-forwarded-for": `10.${[0, 0, 0].map(() => Math.floor(Math.random() * 254) + 1).join(".")}` });
   });
 
   test("user reports an error from a company page", async ({ page }, info) => {
@@ -49,32 +49,5 @@ test.describe("report an error", () => {
     await page.getByLabel("Source links").fill("not-a-url");
     await page.getByRole("button", { name: "Submit startup" }).click();
     await expect(page.locator("form").getByRole("alert")).toBeVisible();
-  });
-});
-
-test.describe("admin", () => {
-  test("is protected", async ({ page, request }) => {
-    await page.goto("/admin");
-    await expect(page).toHaveURL(/\/admin\/login$/);
-    expect((await request.get("/api/admin/export")).status()).toBe(401);
-  });
-
-  test("admin signs in, reviews and rejects the reported error", async ({ page }, info) => {
-    test.skip(info.project.name === "mobile");
-    test.skip(!process.env.ADMIN_PASSWORD, "ADMIN_PASSWORD not set");
-    await page.goto("/admin/login");
-    await page.getByLabel("Password").fill("wrong-password-123");
-    await page.getByRole("button", { name: "Sign in" }).click();
-    await expect(page.locator("form").getByRole("alert")).toHaveText("Wrong password.");
-    await page.getByLabel("Password").fill(process.env.ADMIN_PASSWORD!);
-    await page.getByRole("button", { name: "Sign in" }).click();
-    await expect(page.getByRole("heading", { name: "Review queue" })).toBeVisible();
-
-    await page.getByRole("link", { name: /Correction to Notion/ }).first().click();
-    await expect(page.getByText("E2E test: the suite number is missing").first()).toBeVisible();
-    await expect(page.getByLabel("Slug (URL)")).toHaveValue("notion");
-    await page.getByLabel("Note").last().fill("e2e cleanup");
-    await page.getByRole("button", { name: "Reject" }).click();
-    await expect(page.getByRole("status")).toHaveText("Rejected.");
   });
 });
